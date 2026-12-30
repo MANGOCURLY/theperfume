@@ -1,131 +1,137 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="flat">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>더 퍼퓸 아베뉴 동성로점</title>
+<meta name="description" content="대구 중구 공평로 43 1층, 더 퍼퓸 아베뉴 동성로점. Professional Hair Salon.">
 <meta name="robots" content="noindex, nofollow">
-<title>더 퍼퓸 아베뉴</title>
-<meta name="claude:search" content="더 퍼퓸 아베뉴 헤어 살롱의 두 번째 시제품. 흰 벽과 회색 아치 사진이 천천히 바뀌고, 화면을 내리면 아치 속 석고상에서 매장으로 이어진다. 색을 거의 쓰지 않은 조용한 한 페이지 홈페이지.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
-<style>
-:root{--ink:#27282a;--soft:#5b5d60;--wall:#dcdcda;--pale:#f3f3f2;--line:#c6c6c4;--serif:"Noto Serif KR","Noto Serif CJK KR","AppleMyungjo",serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--pale);color:var(--ink);font:300 17px/1.9 "Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word}
-a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer} ul{list-style:none} img{display:block}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.w{width:min(1120px,100% - 48px);margin-inline:auto}
-
-.top{position:fixed;inset:0 0 auto;z-index:5;transition:transform .5s ease,background-color .5s ease}
-.top.solid{background:rgba(243,243,242,.94)} .top.up{transform:translateY(-100%)} .top:focus-within{transform:none}
-.top .w{display:flex;align-items:center;justify-content:space-between;min-height:72px}
-.logo{font:400 19px/1.3 var(--serif);padding:10px 0}
-.top nav{display:none;gap:30px;font-size:15px} .top nav a{padding:10px 0}
-.open{min-width:48px;min-height:48px;margin-right:-6px;font-size:15px;font-weight:400}
-
-.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--wall)}
-.f{position:absolute;inset:-3%;opacity:0;transition:opacity 3.2s ease-in-out;background:url(img/room.jpg) var(--x) var(--y)/cover;will-change:transform,opacity;animation:drift 19s ease-in-out infinite alternate}
-.f.on{opacity:1} .f:nth-child(2){animation-direction:alternate-reverse}
-@keyframes drift{from{transform:scale(1) translate3d(-1%,0,0)}to{transform:scale(1.06) translate3d(1%,-1%,0)}}
-.paused .f,.paused .sun{animation-play-state:paused}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(232,232,230,.92),rgba(232,232,230,.5) 24%,rgba(232,232,230,0) 48%),linear-gradient(rgba(232,232,230,.8),rgba(232,232,230,0) 150px);pointer-events:none}
-.name{position:absolute;z-index:1;left:0;right:0;bottom:44px}
-.name h1{font:300 clamp(34px,9.4vw,68px)/1.25 var(--serif);letter-spacing:-.02em}
-.name p{color:#45474a;margin-top:6px;font-weight:400}
-.stop{position:absolute;z-index:2;right:16px;bottom:36px;width:48px;height:48px;display:grid;place-items:center}
-.stop i{width:12px;height:14px;border:solid var(--ink);border-width:0 2px} .paused .stop i{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--ink)}
-
-.intro{padding:clamp(110px,20vw,210px) 0}
-.intro p{font:300 clamp(21px,3.4vw,33px)/1.85 var(--serif);max-width:25em;letter-spacing:-.01em;text-wrap:pretty}
-.intro p+p{margin-top:1.15em}
-.js .intro p{opacity:var(--o,.16)}
-
-.scene{height:260svh} .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.win{position:absolute;inset:0;clip-path:var(--clip,inset(16% 18% 14% 18% round 40vw 40vw 0 0));background:#a7a8a8}
-.win>*{position:absolute;inset:0}
-.st{display:grid;place-items:end center;background:linear-gradient(#a3a3a3,#9b9b9b)}
-.st div{position:relative;width:min(96vw,74svh);aspect-ratio:1;background:url(img/statue.jpg) center/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 18% 82%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 18% 82%,transparent),linear-gradient(transparent,#000 14%);mask-composite:intersect;margin-bottom:12svh}
-.sun{background:linear-gradient(105deg,rgba(24,26,30,.5) 0 30%,rgba(24,26,30,0) 46% 58%,rgba(24,26,30,.42) 76% 100%) 50% 0/260% 100%;animation:sun 16s ease-in-out infinite alternate}
-@keyframes sun{from{background-position:12% 0}to{background-position:88% 0}}
-.room{background:url(img/room.jpg) 56% 50%/cover;opacity:var(--r,0);transform:scale(var(--z,1.12))}
-
-.list{padding:clamp(100px,16vw,170px) 0 clamp(90px,14vw,150px)}
-.list li{border-top:1px solid var(--line);display:grid;gap:0 40px;padding:24px 0;scroll-margin-top:90px} .list li:last-child{border-bottom:1px solid var(--line)}
-.list h2{font:300 clamp(25px,4vw,36px)/1.4 var(--serif)} .list p{color:var(--soft)} .list .k{color:var(--ink);display:flex;flex-wrap:wrap;gap:0 22px}
-
-.map{background:var(--wall);padding:clamp(90px,14vw,150px) 0}
-.map h2{font:300 clamp(25px,4vw,36px)/1.4 var(--serif)} .map address{font:300 clamp(21px,3.4vw,33px)/1.7 var(--serif);margin:22px 0 30px}
-.go{display:flex;flex-wrap:wrap;gap:4px 32px} .go a{padding:10px 0;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
-footer{background:#000;color:#fff;padding:54px 0 64px;font-size:15px} footer b{font:400 19px var(--serif)}
-
-dialog{border:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--wall);color:var(--ink);padding:0 24px 30px;overflow:auto}
-dialog[open]{animation:in .5s ease} @keyframes in{from{opacity:0}}
-dialog .x{display:flex;justify-content:space-between;align-items:center;min-height:72px} dialog .x button{min-width:48px;min-height:48px;font-size:15px;font-weight:400}
-dialog li a{display:block;font:300 29px/1.3 var(--serif);padding:12px 0}
-
-@media(min-width:900px){.f:nth-child(2){background-size:165%;background-position:100% 100%}.f:nth-child(3){background-size:150%;background-position:18% 42%}.top nav{display:flex}.open{display:none}.list li{grid-template-columns:1fr 1.4fr;align-items:center;padding:32px 0}.name{bottom:64px}.stop{right:32px;bottom:56px}.intro p{margin-left:auto}}
-@media(max-height:480px){.hero{min-height:320px}.name{bottom:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.f,.sun,dialog[open]{animation:none}.f,.top{transition:none}.scene{height:100svh}.stop{display:none}}
-</style>
+<meta name="theme-color" content="#cbcac8">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="font/tenor.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/sign.png" as="image">
+<link rel="preload" href="img/statue.webp" as="image">
+<link rel="preload" href="img/statue-n.png" as="image">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header class="top" id="top"><div class="w"><a class="logo" href="#home">더 퍼퓸 아베뉴</a><nav id="nav" aria-label="메뉴"></nav><button class="open" type="button" id="open">메뉴</button></div></header>
-<main>
-<section class="hero" id="home">
-  <div aria-hidden="true"><div class="f on" style="--x:52%;--y:80%"></div><div class="f" style="--x:100%;--y:100%"></div><div class="f" style="--x:22%;--y:35%"></div></div>
-  <div class="name"><div class="w"><h1>더 퍼퓸 아베뉴</h1><p>Professional Hair Salon</p></div></div>
-  <button class="stop" type="button" id="stop" aria-label="움직임 멈추기"><i></i></button>
-</section>
-<section class="intro" id="about"><div class="w" id="lines">
-  <p>헤어에 향기를 담아 드리겠습니다!</p>
-  <p>더 퍼퓸 아베뉴 동성로점은 헤어 트렌드를 이끌어가는 크리에이티브 디자인 체계 기반의 헤어 살롱입니다.</p>
-  <p>헤어스타일과 서비스에 관한 전문적인 연구를 통해 고객님의 일상 속에 향기를 담아드리는 헤어 살롱이 되는 것이 목표입니다.</p>
-</div></section>
-<section class="scene" id="scene" aria-label="매장의 석고상과 아치 벽 사진"><div class="pin"><div class="win" id="win"><div class="st"><div></div></div><div class="sun"></div><div class="room"></div></div></div></section>
-<section class="list"><div class="w"><ul>
-  <li id="style"><h2>Style</h2><div><p class="k"><span>Spring Summer</span><span>Color Style</span><span>Cut Style</span></p><p>사진 확인 필요</p></div></li>
-  <li id="designer"><h2>Designer</h2><p>내용 확인 필요</p></li>
-  <li id="interior"><h2>Interior</h2><p>사진 확인 필요</p></li>
-  <li id="notice"><h2>Notice</h2><p>내용 확인 필요</p></li>
-</ul></div></section>
-<section class="map" id="map"><div class="w"><h2>Map</h2><address>대구 중구 공평로 43 1층<br>더 퍼퓸 아베뉴 동성로점</address>
-  <div class="go"><a href="tel:+821087508248">010-8750-8248</a><a href="https://map.naver.com/p/search/%EB%8D%94%20%ED%8D%BC%ED%93%B8%20%EC%95%84%EB%B2%A0%EB%89%B4%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">네이버 지도</a><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">네이버 예약</a><a href="https://www.instagram.com/theperfume.avenue.kr/" target="_blank" rel="noopener">인스타그램</a></div></div></section>
+<!--
+  고칠 때 보는 곳
+  문구, 전화번호, 링크: 이 파일
+  머리 사진: 아래 class="rail" 목록. 사진 파일은 img 폴더 (세로로 긴 흑백 사진)
+  색과 글자 크기: style.css 맨 위
+-->
+<a class="skip" href="#about">본문으로 건너뛰기</a>
+
+<header id="bar">
+  <a class="brand" href="#home">The Perfume Avenue</a>
+  <nav aria-label="메뉴"><a href="#style">Style</a><a href="#designer">Designer</a><a href="#about">About Perfume</a><a href="#interior">Interior</a><a href="#notice">Notice</a><a href="#map">Map</a></nav>
+  <a class="arch" href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">예약</a>
+  <button id="open" type="button" aria-label="메뉴 열기" aria-haspopup="dialog"><i></i></button>
+</header>
+
+<main id="main">
+  <section id="home" aria-label="더 퍼퓸 아베뉴 동성로점">
+    <div class="pin">
+      <canvas id="wall" aria-hidden="true"></canvas>
+      <h1>The Perfume Avenue <span>더 퍼퓸 아베뉴 동성로점</span></h1>
+      <ul class="rail">
+        <li class="bust"><img src="img/bust.webp" width="640" height="1065" alt="아치 벽 안에 놓인 석고상"></li>
+        <li><img src="img/layer.webp" width="900" height="1406" alt="어깨에 닿는 층진 머리 뒷모습"></li>
+        <li><img src="img/longwave.webp" width="900" height="1406" alt="등까지 내려오는 긴 웨이브 머리 뒷모습"></li>
+        <li><img src="img/bob.webp" width="900" height="1406" alt="목선까지 오는 단발머리 뒷모습"></li>
+        <li><img src="img/deepwave.webp" width="900" height="1406" alt="등까지 내려오는 짙은 색 웨이브 머리 뒷모습"></li>
+        <li><img src="img/midwave.webp" width="900" height="1406" alt="어깨 길이의 밝은 웨이브 머리 뒷모습"></li>
+        <li><img src="img/straight.webp" width="900" height="1406" alt="허리 가까이 내려오는 긴 생머리 뒷모습"></li>
+        <li><img src="img/highlight.webp" width="900" height="1406" alt="밝은 색이 섞인 긴 웨이브 머리 뒷모습"></li>
+      </ul>
+      <div class="vinyl">
+        <div data-at="0"><p class="en">Professional Hair Salon</p><p>동성로점</p></div>
+        <div data-at="1" id="style"><h2>Style</h2><p>Spring Summer, Color Style, Cut Style</p></div>
+        <div data-at="8" id="designer"><h2>Designer</h2><p>디자이너 소개 확인 필요</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="inside">
+    <div class="behind" aria-hidden="true"><canvas id="room"></canvas></div>
+    <div class="front">
+      <section id="about">
+        <h2>About Perfume</h2>
+        <p class="say">헤어에 향기를<br>담아 드리겠습니다!</p>
+        <div class="body">
+          <p class="en">The Perfume Avenue Identity</p>
+          <p>더 퍼퓸 아베뉴 동성로점은 헤어 트렌드를 이끌어가는 크리에이티브 디자인 체계 기반의 헤어 살롱입니다.</p>
+          <p>헤어스타일과 서비스에 관한 전문적인 연구를 통해 고객님의 일상 속에 향기를 담아드리는 헤어 살롱이 되는 것이 목표입니다.</p>
+        </div>
+      </section>
+      <section id="interior" aria-label="Interior, 매장 사진">
+        <div class="pin">
+          <div class="clock">
+            <h2>Interior</h2>
+            <p>영업시간 11:00 ~ 21:00</p>
+            <ol aria-hidden="true"><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><i></i></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section id="notice" class="night">
+    <h2>Notice</h2>
+    <dl>
+      <div><dt>예약</dt><dd>저희 살롱은 사전 예약제입니다. 네이버 예약에서 실시간 예약 현황을 확인하실 수 있습니다.</dd></div>
+      <div><dt>당일 예약</dt><dd>당일 예약은 3시간 전부터만 가능합니다.</dd></div>
+      <div><dt>늦으실 때</dt><dd>예약 시간에 15분 이상 늦으시면 희망 디자인을 못 하시거나 예약이 취소될 수 있습니다.</dd></div>
+      <div><dt>변경과 취소</dt><dd>예약일 3일 전에 전화, 카톡, 톡톡, 문자로 미리 연락 주세요.</dd></div>
+      <div><dt>노쇼</dt><dd>노쇼 고객님은 다음 예약을 받지 않습니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="map" class="night">
+    <h2>Map</h2>
+    <div class="where"><address id="addr">대구 중구 공평로 43 1층</address><button id="copy" type="button">주소 복사</button></div>
+    <figure class="plan" aria-label="매장 주변 지도. 공평로 43은 국채보상운동기념공원 맞은편이고, 중앙로역과 반월당역, 경대병원역 사이에 있습니다.">
+      <div class="sheet"><svg viewBox="-660 -540 1220 1140" aria-hidden="true"><path class="pk" d="M-127-219l24 6l8-37l-2-3l-102-25l-13 80l-13 63l22 21l31 8l24-39l7-13zM22-33l87 23l63 19l70 19l103 26l27 6l18-86l16-112l-26-7l-195-51l-19 72l-115-32z"/><path class="r1" d="M-236-99l58 16l47 11l115 29l38 10l12 3l138 39l70 19l38 10l65 16l27 6M-378 4l107 30l108 27l112 29l79 22l153 40l80 20l89 22M-236-99l-21 80l-14 53l-17 79l-5 21l107 28M-219 284l16-54l17-68l14-61l22-96l19-77l24-103l11-51l11-42M362-305l-18 66l-40-11l-28 78M-203 230l110 27l81 23l35 7M-120 361l19-71l25-102l25-98l15-59l20-74l39-161l8-34M-315 159l115 59M-36 31l-114-26l-107-24l-117-27M-279 73l107 28M33 182l59 15l33 7l40 8l35 8l74 15l64 14M200 220l-15 81l-17 80M92 197l-16 81l-17 86M235 227l-15 81l-15 81M165 212l-15 82l-17 79M243 401l16-85l15-81M27 268l49 10l74 16l70 14l39 8M160 55l93 26l67 17M265 35l-12 46M125 204l-15 81l-16 82M181 152l-16 60M218-285l-12 50l-12 42M-97-219l5 5l96 7l19 3M-356-219l7-3l27-3l30-1l81 1M-365-124l15-5l62 17l52 13l11-47l14-79l12-70"/><path class="r2" d="M-478-452l11-3l130-33l159 41l129 33l153 40l125 31l133 38l64 15l54 16l138 40M-542 85l32-11l19-20l23-25l20-45l34-66l29-47l23-41l6-49l2-60l1-38M-392 147l-18 14l29 18l53 34l59 38l50 33l40 34l28 32M-386 563l-23-87l-19-67l-33-108M-376 558l62-55l94-80l64-53M-7 475l6 12l7 13l6 22l21 67"/><path class="r3" d="M-1019 160l83 18l55 12l139 33l73 14l48 12l66 14l58 14l29 5l47 9l108 23l52 11l71 16l39 9l14 4l11 4l14 8l11 7l42 36l21 17l33 13l17 6l54 15l29 8l57 13l77 21l38 9l39 10l56 14l53 14M-988 189l94 19l124 28l122 26l92 19l53 11l42 9l101 24l54 12l41 9l109 24l10 2l14 5l24 15l15 13l24 22l24 17l11 9l27 10l29 9l29 7l42 11l46 10l98 25l48 13M-955-258l181-32l12-2l166-30l85-14l18 1l98 12l39 5l28 4l129 19l60 13l54 14l116 30l36 9l118 33l80 21l115 30l26 7l72 10l68 9l79 10M-616 734l14-47l9-35l22-104l6-87l6-111l3-69l1-18l5-64l5-63l3-51l8-100l8-117l4-72l15-113l17-80l12-55M442-510l2 93l-4 31l-14 96l-17 132l-3 20l-7 44l-9 68l-18 86l-22 134l-12 55l-19 91l-29 133l-6 33l1 32"/><path class="r4" d="M-22 593l6-48l5-44l4-38l3-31l6-33l21-112l4-19l5-47l1-39l0-8l-5-62l-4-50l-5-80l3-15l2-11l24-100l19-85l20-80l9-33l8-32l13-59l18-72l31-138"/></svg>
+      <span class="rd" style="left:75.57%;top:31.93%">국채보상로</span><span class="rd" style="left:41.80%;top:78.25%">달구벌대로</span><span class="rd" style="left:86.72%;top:52.63%">동덕로</span><span class="rd" style="left:56.07%;top:64.56%">공평로</span><span class="rd" style="left:19.67%;top:41.23%">동성로</span><span class="pkn" style="left:71.48%;top:40.18%">국채보상운동<br>기념공원</span><span class="stn " style="left:13.28%;top:20.09%">중앙로역</span><span class="stn " style="left:8.61%;top:70.96%">반월당역</span><span class="stn lo" style="left:80.00%;top:94.56%">경대병원역</span>
+      <span class="here" style="left:54.10%;top:47.37%">공평로 43</span></div>
+      <figcaption>지도 자료 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></figcaption>
+    </figure>
+    <div class="info">
+      <dl>
+        <div><dt>전화</dt><dd><a href="tel:+821087508248">010-8750-8248</a></dd></div>
+        <div><dt>영업시간</dt><dd>11:00 ~ 21:00</dd></div>
+        <div><dt>휴무일</dt><dd>확인 필요</dd></div>
+        <div><dt>주차</dt><dd>명성민영주차장 도보 2분, 국채보상운동기념공원 주차장 도보 5분. 모두 유료입니다.</dd></div>
+      </dl>
+      <div class="arcade"><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">예약</a><a href="tel:+821087508248">전화</a><a href="https://map.naver.com/p/search/%EB%8D%94%20%ED%8D%BC%ED%93%B8%20%EC%95%84%EB%B2%A0%EB%89%B4%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">길찾기</a></div>
+    </div>
+  </section>
 </main>
-<footer><div class="w"><b>더 퍼퓸 아베뉴</b></div></footer>
-<dialog id="menu" aria-label="메뉴"><div class="x"><span class="logo">더 퍼퓸 아베뉴</span><button type="button">닫기</button></div><ul id="mlist"></ul></dialog>
-<script>
-{
-  const $=i=>document.getElementById(i), root=document.documentElement, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // 메뉴: 옛 홈페이지와 같은 이름, 같은 순서
-  const items=[['home','Home'],['style','Style'],['designer','Designer'],['about','About Perfume'],['interior','Interior'],['notice','Notice'],['map','Map']];
-  $('nav').innerHTML=items.map(([k,n])=>`<a href="#${k}">${n}</a>`).join('');
-  $('mlist').innerHTML=items.map(([k,n])=>`<li><a href="#${k}">${n}</a></li>`).join('');
-  $('open').onclick=()=>$('menu').showModal();
-  $('menu').onclick=e=>{if(e.target.closest('a,button'))$('menu').close()};
 
-  // 첫 화면 사진: 7초마다 천천히 겹치며 바뀜
-  const f=[...document.querySelectorAll('.f')]; let n=0, paused=still;
-  setInterval(()=>{if(paused||document.hidden)return;f[n].classList.remove('on');n=(n+1)%f.length;f[n].classList.add('on')},7000);
-  $('stop').onclick=()=>{paused=!paused;root.classList.toggle('paused',paused);$('stop').setAttribute('aria-label',paused?'움직임 다시 시작':'움직임 멈추기')};
+<footer class="night">
+  <p class="big"><span>The Perfume</span> <span>Avenue</span></p>
+  <ul><li><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">네이버 예약</a></li><li><a href="https://www.instagram.com/theperfume.avenue.kr/" target="_blank" rel="noopener">인스타그램</a></li><li><a href="tel:+821087508248">010-8750-8248</a></li></ul>
+</footer>
 
-  // 화면을 내릴 때: 소개글이 밝아지고, 아치 창이 열리며 매장으로 이어짐
-  const clamp=v=>Math.min(1,Math.max(0,v)), ease=t=>t*t*(3-2*t), lines=[...$('lines').children], win=$('win');
-  let last=0, busy=false;
-  const draw=()=>{
-    busy=false; const W=innerWidth, y=scrollY;
-    $('top').classList.toggle('solid',y>40); $('top').classList.toggle('up',y>300&&y>last); last=y;
-    if(still)return;
-    for(const p of lines){const r=p.getBoundingClientRect();p.style.setProperty('--o',(.16+.84*ease(clamp((innerHeight*.92-r.top)/(innerHeight*.34)))).toFixed(3))}
-    const s=$('scene').getBoundingClientRect(), H=win.offsetHeight, p=clamp(-s.top/(s.height-H)), e=ease(clamp((p-.22)/.6));
-    const aw=Math.min(W*.74,H*.52,460), ah=Math.min(aw*1.42,H*.7), side=(W-aw)/2*(1-e), topp=(H-ah)*.55*(1-e), bot=(H-ah)*.45*(1-e), rad=aw/2*(1-e);
-    win.style.setProperty('--clip',`inset(${topp}px ${side}px ${bot}px ${side}px round ${rad}px ${rad}px 0 0)`);
-    win.style.setProperty('--r',ease(clamp((p-.36)/.36)).toFixed(3)); win.style.setProperty('--z',(1.12-.12*e).toFixed(4));
-  };
-  if(!still)root.classList.add('js');
-  const ask=()=>{if(!busy){busy=true;requestAnimationFrame(draw)}};
-  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); draw();
-}
-</script>
+<nav id="dock" aria-label="바로가기"><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">예약</a><a href="tel:+821087508248">전화</a><a href="https://map.naver.com/p/search/%EB%8D%94%20%ED%8D%BC%ED%93%B8%20%EC%95%84%EB%B2%A0%EB%89%B4%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">길찾기</a></nav>
+
+<dialog id="menu" aria-label="메뉴">
+  <button type="button" class="x" aria-label="메뉴 닫기"><i></i></button>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#style">Style</a><p>Spring Summer, Color Style, Cut Style</p></li>
+    <li><a href="#designer">Designer</a></li>
+    <li><a href="#about">About Perfume</a></li>
+    <li><a href="#interior">Interior</a></li>
+    <li><a href="#notice">Notice</a></li>
+    <li><a href="#map">Map</a></li>
+  </ul>
+  <p class="to"><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">네이버 예약</a><a href="https://www.instagram.com/theperfume.avenue.kr/" target="_blank" rel="noopener">인스타그램</a><a href="tel:+821087508248">010-8750-8248</a></p>
+</dialog>
+
+<script src="wall.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

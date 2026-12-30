@@ -1,0 +1,124 @@
+@font-face{font-family:Tenor;src:url(font/tenor.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:300;src:url(font/p300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:400;src:url(font/p400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:500;src:url(font/p500.woff2) format("woff2");font-display:swap}
+/* 위 글꼴에 없는 글자를 새로 쓰면 그때만 내려받음 */
+@font-face{font-family:PF;font-weight:300 500;src:url(font/p-full.woff2) format("woff2");font-display:swap}
+
+:root{
+  --wall:#cbcac8; --lit:#f7f6f2; --ink:#000; --soft:#43423f; --dim:#a9a8a4; --line:rgba(255,255,255,.24);
+  --title:clamp(28px,2.9vw,42px); --lead:clamp(34px,6.1vw,92px);
+  --m:max(20px,4.5vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --dock:0px; --top:env(safe-area-inset-top,0px);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--wall);-webkit-text-size-adjust:100%;transition:background-color .01s}
+html.end{background:#000}
+body{color:var(--ink);font:400 17px/1.8 P,PF,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer} ul,ol{list-style:none} img,canvas{display:block} address{font-style:normal}
+h1,h2,.en,.brand,.big{font-family:Tenor,P,PF,serif;font-weight:400}
+h2{font-size:var(--title);line-height:1.2}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.skip{position:fixed;z-index:30;left:var(--m);top:-80px;background:#000;color:#fff;padding:10px 18px} .skip:focus{top:12px}
+
+/* 위쪽 줄 */
+#bar{position:fixed;z-index:20;inset:0 0 auto;height:calc(64px + var(--top));padding:var(--top) var(--m) 0;display:flex;align-items:center;gap:0 clamp(8px,4vw,18px);transition:transform .6s var(--ease),color .5s}
+#bar::before{content:"";position:absolute;inset:0 0 -44px;--c:var(--wall);background:linear-gradient(var(--c) 52%,color-mix(in srgb,var(--c) 0%,transparent));opacity:0;transition:opacity .4s;z-index:-1;pointer-events:none}
+#bar.solid::before{opacity:.97} .dt #bar{color:#fff} .dt #bar::before{--c:#000} #bar.up{transform:translateY(calc(-100% - 46px))} #bar:focus-within{transform:none}
+.brand{font-size:clamp(15px,4.9vw,19px);line-height:44px;margin-right:auto;white-space:nowrap;transition:opacity .5s} .js .brand{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s} .js.past .brand{opacity:1;visibility:visible}
+#bar nav{display:none;gap:34px;font:400 16px Tenor,P,PF,serif;margin-right:18px} #bar nav a{line-height:44px;position:relative}
+#bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+@media(hover:hover){#bar nav a:hover::after{transform:none;transform-origin:left}}
+.arch{display:grid;place-items:center;height:40px;padding:2px clamp(14px,5vw,20px) 0;border-radius:18px 18px 0 0;background:#000;color:#fff;font-size:15px;font-weight:500;line-height:1;transition:background-color .5s,color .5s,opacity .4s,visibility .4s}
+.dt .arch{background:#fff;color:#000}
+#open,.x{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center}
+#open i,.x i{width:24px;height:9px;border:solid currentColor;border-width:1.5px 0}
+
+/* 벽: 첫 화면, Style, Designer */
+#home{position:relative;height:calc(100vh + var(--walk,2400px));height:calc(100svh + var(--walk,2400px))}
+.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:340px}
+#home .pin,.behind{z-index:0} #home .pin>canvas,.behind canvas{position:absolute;left:0;top:0;width:100%;height:100vh;height:100lvh;min-height:340px}
+#home .pin{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none} .gl #home .pin{cursor:grab} .gl #home .pin.drag{cursor:grabbing}
+#wall{opacity:0;transition:opacity .7s linear} .gl #wall{opacity:1}
+h1,.rail{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vinyl{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s .9s} .gl .vinyl{opacity:1}
+.vinyl>div{position:absolute;left:0;top:0;width:max-content;max-width:calc(100vw - var(--m)*2)}
+.vinyl p{font-size:15px;line-height:1.5;color:var(--soft)} .vinyl .en{font-size:18px;line-height:1.4;color:#000} .vinyl h2{margin-bottom:3px}
+
+/* 벽: About Perfume, 그리고 매장 */
+.inside{position:relative;background:linear-gradient(var(--wall) 60%,#000 60%)} .behind{position:sticky;top:0;height:100vh;height:100svh;min-height:340px} .front{position:relative;margin-top:calc(-1*max(100vh,340px));margin-top:calc(-1*max(100svh,340px))}
+#about{padding:24svh var(--m) 44svh}
+.say{font-weight:300;font-size:var(--lead);line-height:1.36;letter-spacing:-.03em;margin:30px 0 56px}
+.body{max-width:33em} .body p+p{margin-top:1em} .body .en{font-size:19px;line-height:1.5}
+#interior{height:calc(100vh + var(--enter,700px) + var(--day,1700px));height:calc(100svh + var(--enter,700px) + var(--day,1700px))}
+.clock{position:absolute;left:var(--m);bottom:calc(26px + var(--dock));transition:color .8s,opacity .6s;opacity:0} .in .clock{opacity:1} .eve .clock{color:#fff} .clock ol{transition:color .8s} .num .clock ol{color:#fff} .eve:not(.num) .clock ol{color:#fff}
+.clock p{font-size:15px;line-height:1.5;margin-top:3px}
+.clock ol{position:relative;--r:clamp(13px,3.3svh,25px);margin:20px 0 0;font:400 14px/var(--r) Tenor,P,serif}
+.clock li{height:var(--r);padding-left:34px;position:relative;opacity:.76;transition:opacity .5s} .clock li::before{content:"";position:absolute;left:0;top:50%;width:8px;border-top:1px solid currentColor} .clock li.on{opacity:1}
+.clock i{position:absolute;left:0;top:calc(var(--r)*(.5 + var(--t,0)*10));width:24px;height:2px;margin-top:-1px;background:currentColor}
+
+/* 밤: Notice, Map, 맨 아래 */
+.night{background:#000;color:#fff}
+#notice{padding:20svh var(--m) 0}
+dl>div{display:grid;gap:2px 24px;padding:20px 0;border-top:1px solid var(--line)} dl>div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:500} dd{color:var(--dim)} dd a{color:#fff}
+#notice dl{margin-top:40px}
+#map{padding:24svh var(--m) 0}
+.where{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin-top:22px} address{font-weight:300;font-size:clamp(26px,3.5vw,52px);line-height:1.4;letter-spacing:-.025em} #copy{line-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;color:var(--dim)}
+.plan{margin:34px 0 40px;font-size:13px;line-height:1.35}
+.sheet{position:relative;aspect-ratio:1220/1140;margin:0 calc(var(--m)*-1)} .plan svg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent),linear-gradient(transparent,#000 12% 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent),linear-gradient(transparent,#000 12% 86%,transparent);mask-composite:intersect}
+.plan path{fill:none;stroke:#fff;stroke-linejoin:round;vector-effect:non-scaling-stroke} .plan .pk{fill:#1d1d1c;stroke:none} .r1{stroke-opacity:.26;stroke-width:1px} .r2{stroke-opacity:.42;stroke-width:1.2px} .r3{stroke-opacity:.62;stroke-width:1.8px} .plan .r4{stroke-width:3px}
+.sheet>span{position:absolute;white-space:nowrap}
+.rd{transform:translate(-50%,-50%);background:#000;padding:1px 5px;color:var(--dim)} .pkn{transform:translate(-50%,-50%);text-align:center;color:var(--dim)}
+.stn{color:#fff;transform:translate(-6px,-50%);padding-left:19px} .stn::before{content:"";position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#000;border:2px solid #fff}
+.lo{transform:translate(-50%,-6px);padding:16px 0 0} .lo::before{left:50%;top:0;margin:0 0 0 -6px}
+.here{transform:translate(-100%,-50%);padding-right:22px;font-size:16px;font-weight:500} .here::after{content:"";position:absolute;right:-9px;bottom:50%;width:18px;height:26px;border-radius:9px 9px 0 0;background:#fff}
+.js .sheet{clip-path:circle(0% at 54.1% 47.4%)} .js .on .sheet{clip-path:circle(110% at 54.1% 47.4%);transition:clip-path 2.4s cubic-bezier(.35,.05,.25,1)}
+figcaption{margin-top:14px;text-align:right;font-size:12px;color:var(--dim)} figcaption a{text-decoration:underline;text-underline-offset:3px}
+.arcade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:44px}
+.arcade>*{display:grid;place-items:end center;height:92px;padding:0 4px 20px;border-radius:min(15vw,56px) min(15vw,56px) 0 0;background:#fff;color:#000;font-size:16px;font-weight:500;line-height:1.2;text-align:center;transition:background-color .4s}
+@media(hover:hover){.arcade>:hover{background:var(--wall)}}
+
+footer{container-type:inline-size;padding:28svh var(--m) calc(40px + env(safe-area-inset-bottom))} .big{font-size:calc(100cqw/6.12);line-height:1.1;letter-spacing:-.005em;margin-left:-.04em} .big span{display:block;white-space:nowrap}
+footer ul{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:34px} footer li a{display:block;line-height:44px}
+
+/* 휴대폰 아래쪽 단추: 아치 세 개 */
+#dock{position:fixed;z-index:15;left:12px;right:12px;bottom:0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px;transition:transform .6s var(--ease)}
+.js #dock{transform:translateY(110%)} .js.dk #dock{transform:none}
+#dock a{display:grid;place-items:center;height:calc(54px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:22px 22px 0 0;background:#000;color:#fff;font-weight:500;font-size:16px;line-height:1;transition:background-color .5s,color .5s} .db #dock a{background:#fff;color:#000}
+@media(max-width:959px) and (min-height:481px){:root{--dock:54px} .js.dk #bar .arch{opacity:0;visibility:hidden}}
+@media(max-height:480px){#dock{display:none} .clock{bottom:16px} .clock ol{margin-top:12px}}
+
+/* 메뉴 */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--lit);color:#000;padding:84px var(--m) 28px;overflow:auto;overscroll-behavior:contain;clip-path:inset(100% 0 0 round 48vw 48vw 0 0);transition:clip-path .8s cubic-bezier(.55,.05,.15,1),overlay .8s allow-discrete,display .8s allow-discrete}
+dialog[open]{display:flex;flex-direction:column;clip-path:inset(0 round 0)} @starting-style{dialog[open]{clip-path:inset(100% 0 0 round 48vw 48vw 0 0)}} dialog::backdrop{background:none}
+.x{position:absolute;right:var(--m);top:10px} .x i{border:0;width:26px;height:26px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transform:rotate(45deg)}
+dialog li a{display:inline-block;font:400 clamp(30px,8.6vw,44px)/1.5 Tenor,P,serif} dialog li p{color:var(--soft);font-size:15px;margin:-4px 0 6px}
+.to{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:0 24px} .to a{line-height:44px}
+html:has(dialog[open]){overflow:hidden}
+
+@media(min-width:700px){
+  dl>div{grid-template-columns:8em 1fr}
+  .big span{display:inline} .big{font-size:calc(100cqw/10.02);white-space:nowrap}
+  .plan{font-size:14px}
+}
+@media(min-width:960px){
+  body{font-size:18px} #bar{height:calc(76px + var(--top))} .brand{font-size:21px} #bar nav{display:flex} #open,#dock{display:none}
+  .js:not(.past) .brand{visibility:hidden}
+  .vinyl p,.clock p{font-size:16px} .vinyl .en{font-size:21px}
+  #about,#notice,#map{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  h2{grid-column:1/4} .say{grid-column:5/-1;margin:-.2em 0 .9em} .body{grid-column:7/-1}
+  #notice dl{grid-column:5/-1;margin-top:0} #notice dl>div{grid-template-columns:3fr 6fr;padding:26px 0}
+  #map{align-items:start} .where{grid-column:5/-1;margin:-.5em 0 0}
+  .plan{grid-column:5/-1;margin:48px 0 64px} .sheet{margin:0} .here::after{width:22px;height:32px;right:-11px;border-radius:11px 11px 0 0} .here{padding-right:26px;font-size:17px} 
+  .info{grid-column:5/-1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end} .arcade{margin:0} .arcade>*{height:120px;border-radius:64px 64px 0 0;padding-bottom:28px}
+  .clock{bottom:44px} .clock ol{font-size:15px;margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01s!important;animation:none!important} .js .sheet{clip-path:none}}
+
+/* 벽 그림을 그릴 수 없는 기기에서 보이는 모습 */
+.flat #home,.flat #interior{height:auto} .flat #home .pin{position:relative;height:auto;padding:96px 0 40px} .flat canvas{display:none}
+.flat h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;padding:0 var(--m);font-size:clamp(46px,9vw,110px);line-height:1.12} .flat h1 span{display:block;font:400 17px/1.8 P,sans-serif;margin-top:14px}
+.flat .rail{position:static;width:auto;height:auto;clip-path:none;white-space:normal;display:flex;gap:20px;overflow-x:auto;padding:36px var(--m) 24px;scroll-snap-type:x proximity} .flat .rail li{flex:0 0 min(70vw,320px);scroll-snap-align:start} .flat .rail img{width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;border-radius:min(22vw,100px) min(22vw,100px) 0 0}
+.flat .vinyl{position:static;opacity:1;padding:0 var(--m)} .flat .vinyl>div{position:static;transform:none!important;opacity:1!important;visibility:visible!important;margin-top:28px}
+.flat .behind{display:none} .flat .front{margin-top:0} .flat #about{padding-bottom:18svh} .flat #interior .pin{position:relative;background:url(img/room.webp) 60% 50%/cover} .flat .clock{opacity:1} .flat .clock i{display:none}
