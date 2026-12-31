@@ -189,6 +189,10 @@ $$('[data-go]',look).forEach(b=>b.onclick=()=>turn(+b.dataset.go));
 look.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
 let sx=null; look.addEventListener('pointerdown',e=>{sx=e.target.closest('a,button')?null:e.clientX}); look.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>45)turn(e.clientX<sx?1:-1);sx=null});
 
+/* 가격: 디자이너 고르기 */
+const tabs=$$('.tabs button'), pick=(b,f)=>{tabs.forEach(t=>{const o=t===b;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!o});if(f)b.focus();if(A){layout();wake()}};
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')pick(tabs[1-i],true)}}); pick(tabs[0]);
+
 /* 8. 주소 복사 */
 $('#copy').onclick=async e=>{
   const b=e.currentTarget, s=$('#addr').textContent.trim(); let ok=false;
