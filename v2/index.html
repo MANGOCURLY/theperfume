@@ -19,6 +19,8 @@
 <!--
   고칠 때 보는 곳
   문구, 전화번호, 링크: 이 파일
+  다른 언어 문구: lang.js (여기 한국어 문구를 바꾸면 lang.js의 같은 줄도 바꿔 주세요. 짝이 없으면 한국어로 보입니다)
+  예약 신청 화면: book.js (예약금, 시간, 휴무일은 맨 위)
   머리 사진: 아래 class="rail" 목록. 사진 파일은 img 폴더 (세로로 긴 흑백 사진)
   색과 글자 크기: style.css 맨 위
 -->
@@ -27,7 +29,8 @@
 <header id="bar">
   <a class="brand" href="#home">The Perfume Avenue</a>
   <nav aria-label="메뉴"><a href="#style">Style</a><a href="#designer">Designer</a><a href="#about">About Perfume</a><a href="#interior">Interior</a><a href="#notice">Notice</a><a href="#price">Price</a><a href="#map">Map</a></nav>
-  <a class="arch" href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">예약</a>
+  <label class="tongue"><span aria-hidden="true">KO</span><select aria-label="언어 Language"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="zh" lang="zh-Hant">繁體中文</option><option value="ja" lang="ja">日本語</option><option value="fr" lang="fr">Français</option></select></label>
+  <a class="arch" href="#book">예약</a>
   <button id="open" type="button" aria-label="메뉴 열기" aria-haspopup="dialog"><i></i></button>
 </header>
 
@@ -48,8 +51,8 @@
       </ul>
       <div class="vinyl">
         <div data-at="0"><p class="en">Professional Hair Salon</p><p>동성로점</p></div>
-        <div data-at="1" id="style"><h2>Style</h2><p>Spring Summer, Color Style, Cut Style</p></div>
-        <div data-at="8" id="designer"><h2>Designer</h2><p>향기 대표원장, 여름 실장</p></div>
+        <div data-at="1"><h2>Style</h2><p>Spring Summer, Color Style, Cut Style</p></div>
+        <div data-at="8"><h2>Designer</h2><p>향기 대표원장, 여름 실장</p></div>
       </div>
     </div>
   </section>
@@ -78,6 +81,25 @@
     </div>
   </div>
 
+  <section id="people" class="night">
+    <div class="still" aria-hidden="true"><div><canvas id="bust" width="720" height="967"></canvas></div></div>
+    <div class="folk">
+      <h2 id="designer">Designer</h2>
+      <article>
+        <h3>향기</h3><p class="post">대표원장</p>
+        <p class="lead">트렌드에 기반한 크리에이티브 퍼스널 헤어 디자인을 찾아 드리겠습니다.</p>
+        <p>미용 16년차 대표원장 향기입니다. 신중하고 깊이 있는 모발과 두피 진단으로, 고객님 단 한 분을 위한 서비스를 제공해 드립니다.</p>
+        <p class="to2"><a href="#book" data-who="0">예약</a><a href="#price" data-tab="0">가격 보기</a></p>
+      </article>
+      <article>
+        <h3>여름</h3><p class="post">실장</p>
+        <p class="lead">고객님만의 분위기와 매력을 살리는 디자인을 추구합니다.</p>
+        <p>퍼스널 컬러와 얼굴형, 모발 상태를 고려합니다. 1:1 맞춤 상담으로 평소 스타일과 라이프스타일까지 살펴 가장 자연스러운 스타일을 찾아 드립니다.</p>
+        <p class="to2"><a href="#book" data-who="1">예약</a><a href="#price" data-tab="1">가격 보기</a></p>
+      </article>
+    </div>
+  </section>
+
   <section id="notice" class="night">
     <div class="moon" aria-hidden="true"><i></i></div>
     <h2>Notice</h2>
@@ -103,12 +125,12 @@
           <div><dt>앞머리 여신 볼륨팡팡 + 무료 서비스권</dt><dd>75,000원부터</dd></div>
           <div><dt>금발 컬러 체인지</dt><dd>209,000원부터</dd></div>
           <div><dt>흑발 톤업 컬러</dt><dd>189,000원부터</dd></div>
-          <div><dt>파스텔 컬러 패키지<small>탈색, 염색, 클리닉 포함. 5시간 이상</small></dt><dd>240,000원부터</dd></div>
+          <div data-last="13" data-both><dt>파스텔 컬러 패키지<small>탈색, 염색, 클리닉 포함. 5시간 이상</small></dt><dd>240,000원부터</dd></div>
           <div><dt>스타일링 코칭 원데이 클래스</dt><dd>80,000원부터</dd></div>
         </dl></div>
         <div><h3>컷</h3><dl>
           <div><dt>퍼스널 디자인 커트<small>처음 오시면 50,000원부터</small></dt><dd>40,000원부터</dd></div>
-          <div><dt>쁘띠 앞머리 커트<small>신규, 뱅 스타일 8,000원. 전화 예약만</small></dt><dd>5,000원부터</dd></div>
+          <div data-call><dt>쁘띠 앞머리 커트<small>신규, 뱅 스타일 8,000원. 전화 예약만</small></dt><dd>5,000원부터</dd></div>
           <div><dt>앞머리 여신 볼륨팡팡 패키지</dt><dd>65,000원부터</dd></div>
           <div><dt>남성 꾸안꾸 패키지</dt><dd>55,000원부터</dd></div>
           <div><dt>스타일링 원데이 클래스</dt><dd>150,000원부터</dd></div>
@@ -121,7 +143,7 @@
           <div><dt>앞머리펌 (볼륨, 볼륨매직)</dt><dd>60,000원부터</dd></div>
           <div><dt>남성 꾸꾸펌 패키지<small>아이롱펌은 20,000원 추가</small></dt><dd>90,000원부터</dd></div>
           <div><dt>남성 아이롱펌</dt><dd>189,000원</dd></div>
-          <div><dt>펌 테스트 상담</dt><dd>15,000원</dd></div>
+          <div data-last="16"><dt>펌 테스트 상담</dt><dd>15,000원</dd></div>
         </dl></div>
         <div><h3>컬러</h3><dl>
           <div><dt>뿌리염색 + 본딩 케어</dt><dd>60,000원부터</dd></div>
@@ -129,7 +151,7 @@
           <div><dt>전체염색 프리미엄 (저자극)</dt><dd>100,000원부터</dd></div>
           <div><dt>컬러 리터치</dt><dd>150,000원</dd></div>
           <div><dt>프리미엄 탈색 패키지</dt><dd>259,000원</dd></div>
-          <div><dt>프리미엄 블랙빼기 패키지<small>6~8시간</small></dt><dd>380,000원부터</dd></div>
+          <div data-last="13"><dt>프리미엄 블랙빼기 패키지<small>6~8시간</small></dt><dd>380,000원부터</dd></div>
           <div><dt>디자인컬러 패키지<small>6~8시간</small></dt><dd>380,000원</dd></div>
           <div><dt>백모 패키지</dt><dd>359,000원</dd></div>
           <div><dt>블랙, 톤다운 컬러 테스트 상담</dt><dd>15,000원</dd></div>
@@ -138,7 +160,7 @@
           <div><dt>비타민 두피팡팡</dt><dd>69,000원부터</dd></div>
           <div><dt>비타민 팡팡 패키지 (모발 + 두피)</dt><dd>89,000원부터</dd></div>
           <div><dt>윤기 매직케어 + 아로마 테라피</dt><dd>209,000원부터</dd></div>
-          <div><dt>한방 쑥 테라피 + 이혈테라피 + 두피고주파리프팅<small>하루 전까지 예약</small></dt><dd>350,000원</dd></div>
+          <div data-ahead><dt>한방 쑥 테라피 + 이혈테라피 + 두피고주파리프팅<small>하루 전까지 예약</small></dt><dd>350,000원</dd></div>
         </dl></div>
         <div><h3>드라이</h3><dl>
           <div><dt>샴푸</dt><dd>15,000원</dd></div>
@@ -150,7 +172,7 @@
       <div class="won" id="p2" role="tabpanel" aria-labelledby="t2">
         <div><h3>컷</h3><dl>
           <div><dt>퍼스널 디자인컷</dt><dd>30,000원</dd></div>
-          <div><dt>쁘띠 앞머리 커트<small>신규, 뱅 스타일 8,000원. 전화 예약만</small></dt><dd>5,000원부터</dd></div>
+          <div data-call><dt>쁘띠 앞머리 커트<small>신규, 뱅 스타일 8,000원. 전화 예약만</small></dt><dd>5,000원부터</dd></div>
         </dl></div>
         <div><h3>펌</h3><dl>
           <div><dt>앞머리 펌<small>커트 별도</small></dt><dd>50,000원</dd></div>
@@ -199,18 +221,20 @@
         <div><dt>휴무일</dt><dd>매주 일요일. 여름 실장은 수요일도 쉽니다.</dd></div>
         <div><dt>오는 길</dt><dd>중앙로역, 반월당역에서 도보 5분</dd></div>
         <div><dt>주차</dt><dd>명성민영주차장 도보 2분, 국채보상운동기념공원 주차장 도보 5분. 모두 유료입니다.</dd></div>
+        <div><dt>편의</dt><dd>무선 인터넷, 유아의자, 반려동물 동반 가능</dd></div>
       </dl>
-      <div class="arcade"><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">예약</a><a href="tel:+821087508248">전화</a><a href="https://map.naver.com/p/search/%EB%8D%94%20%ED%8D%BC%ED%93%B8%20%EC%95%84%EB%B2%A0%EB%89%B4%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">길찾기</a></div>
+      <div class="arcade"><a href="#book">예약</a><a href="tel:+821087508248">전화</a><a data-map href="https://map.naver.com/p/search/%EB%8D%94%20%ED%8D%BC%ED%93%B8%20%EC%95%84%EB%B2%A0%EB%89%B4%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">길찾기</a></div>
     </div>
   </section>
 </main>
 
 <footer class="night">
+  <img class="last" src="img/night.webp" width="2000" height="1123" alt="" loading="lazy">
   <p class="big"><span>The Perfume</span> <span>Avenue</span></p>
   <ul><li><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">네이버 예약</a></li><li><a href="https://www.instagram.com/theperfume.avenue.kr/" target="_blank" rel="noopener">인스타그램</a></li><li><a href="tel:+821087508248">010-8750-8248</a></li></ul>
 </footer>
 
-<nav id="dock" aria-label="바로가기"><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">예약</a><a href="tel:+821087508248">전화</a><a href="https://map.naver.com/p/search/%EB%8D%94%20%ED%8D%BC%ED%93%B8%20%EC%95%84%EB%B2%A0%EB%89%B4%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">길찾기</a></nav>
+<nav id="dock" aria-label="바로가기"><a href="#book">예약</a><a href="tel:+821087508248">전화</a><a data-map href="https://map.naver.com/p/search/%EB%8D%94%20%ED%8D%BC%ED%93%B8%20%EC%95%84%EB%B2%A0%EB%89%B4%20%EB%8F%99%EC%84%B1%EB%A1%9C%EC%A0%90" target="_blank" rel="noopener">길찾기</a></nav>
 
 <dialog id="menu" aria-label="메뉴">
   <button type="button" class="x" aria-label="메뉴 닫기"><i></i></button>
@@ -229,11 +253,25 @@
 
 <dialog id="look" tabindex="-1" aria-label="스타일 크게 보기">
   <img alt="">
-  <div class="say2"><p id="lookname" aria-live="polite"></p><div><button type="button" data-go="-1">이전</button><button type="button" data-go="1">다음</button><a href="https://m.booking.naver.com/booking/13/bizes/609992" target="_blank" rel="noopener">예약</a></div></div>
+  <div class="say2"><p id="lookname" aria-live="polite"></p><div><button type="button" data-go="-1">이전</button><button type="button" data-go="1">다음</button><a href="#book">예약</a></div></div>
   <button type="button" class="x" aria-label="닫기"><i></i></button>
 </dialog>
 
+<dialog id="book" tabindex="-1" aria-labelledby="ask">
+  <img class="side" src="img/side.webp" width="1080" height="1410" alt="" loading="lazy">
+  <div class="desk">
+    <p class="mock">시안 화면입니다. 입력하신 내용은 전송되지 않고, 결제도 되지 않습니다.</p>
+    <ol class="walk" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+    <h2 id="ask" tabindex="-1"></h2>
+    <form class="page" novalidate></form>
+    <div class="foot"><p id="sum"></p><div><button type="button" id="back">이전</button><button type="button" id="next">다음</button></div></div>
+  </div>
+  <button type="button" class="x" aria-label="닫기"><i></i></button>
+</dialog>
+
+<script src="lang.js"></script>
 <script src="wall.js"></script>
 <script src="app.js"></script>
+<script src="book.js"></script>
 </body>
 </html>

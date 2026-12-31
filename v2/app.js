@@ -3,8 +3,9 @@
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
 const root=document.documentElement, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t, ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
-const home=$('#home'), pin=$('.pin',home), inside=$('.inside'), room=$('#interior'), notice=$('#notice'), bar=$('#bar');
+const home=$('#home'), pin=$('.pin',home), inside=$('.inside'), room=$('#interior'), notice=$('#people'), bar=$('#bar');
 const photos=$$('.rail li:not(.bust) img'), N=photos.length+1, S=[.62,.86];   // N번째 아치가 Designer 자리
+const folk=$('#people'), bust=$('#bust');
 const caps=$$('.vinyl>div'), ticks=$$('.clock li');
 let W=0,H=0,LH=0,wide=false,M={},Y={}, A=null,B=null, q=1;
 let cam=0,ex=0,ey=0,px=0,py=0,intro=still?1:0,t0=0;
@@ -27,7 +28,8 @@ function layout(){
   M.cap=caps.map(c=>{const i=+c.dataset.at,lead=wide&&!i;return {i,x:lead?m:M.first+i*M.gap-M.aw/2,y:lead?M.bot-54:M.bot+15}});
   const at=e=>e.getBoundingClientRect().top+scrollY;
   Y={home:at(home),inside:at(inside),about:at($('#about')),room:at(room),notice:at(notice),end:at($('.arcade')),h:{}};
-  for(const n of ['about','notice','price','map']) Y.h[n]=at($('#'+n+' h2'))-Math.max(bar.offsetHeight+64,H*.15);   // 제목이 위쪽 줄에 가리지 않는 자리
+  for(const n of ['about','people','notice','price','map']) Y.h[n]=at($('#'+n+' h2'))-Math.max(bar.offsetHeight+64,H*.15);   // 제목이 위쪽 줄에 가리지 않는 자리
+  Y.folk=[at(folk),folk.offsetHeight];
   M.wy=H+(Y.room-Y.inside); const p=H*1.35, n=Math.round(M.wy/p); M.py=p; M.par=(M.wy-n*p)/(M.wy-H);
   const d=devicePixelRatio||1, most=wide?5.2e6:3e6; M.q=Math.min(d,wide?2:2.6,Math.sqrt(most/(W*LH)));
   resize();
@@ -149,7 +151,7 @@ addEventListener('pointerup',drop); addEventListener('pointercancel',drop);
 pin.addEventListener('wheel',e=>{glide++; if(A&&Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2){e.preventDefault();scrollBy({top:e.deltaX,behavior:'instant'})}},{passive:false});
 
 /* 7. 메뉴에서 자리로 이동 */
-const spot={home:()=>0,style:()=>Y.home+M.walk/N,designer:()=>Y.home+M.walk,about:()=>Y.h.about,interior:()=>Y.room+M.enter+M.day*.10,notice:()=>Y.h.notice,price:()=>Y.h.price,map:()=>Y.h.map};
+const spot={home:()=>0,style:()=>Y.home+M.walk/N,designer:()=>Y.h.people,about:()=>Y.h.about,interior:()=>Y.room+M.enter+M.day*.10,notice:()=>Y.h.notice,price:()=>Y.h.price,map:()=>Y.h.map};
 const main=$('#main'), menu=$('#menu');
 function go(id,soft){
   const f=spot[id]; if(!f)return; const to=Math.round(f());
@@ -173,7 +175,8 @@ const from=()=>{   // 아치 자리에서 큰 사진 자리까지의 차이
   return {transform:`translate(${x-b.left}px,${M.top-b.top}px) scale(${k})`,clipPath:`inset(0 0 ${cut}px round ${r}px ${r}px 0 0)`}};
 const end=()=>{const r=getComputedStyle(big).borderTopLeftRadius;return {transform:'none',clipPath:`inset(0 0 0px round ${r} ${r} 0 0)`}};
 const ease={duration:still?1:780,easing:'cubic-bezier(.5,.05,.12,1)'};
-const face=()=>{big.src=photos[li].getAttribute('src');$('#lookname').textContent=photos[li].alt.replace(/ 뒷모습$/,'')};
+const names=photos.map(p=>(Tongue.attr(p,'alt')||p.alt).replace(/ 뒷모습$/,''));
+const face=()=>{big.src=photos[li].getAttribute('src');$('#lookname').textContent=T(names[li])};
 function openLook(i){if(look.open)return;li=i;closing=false;face();look.showModal();look.focus();const f=from();if(f)big.animate([f,end()],ease);requestAnimationFrame(()=>look.classList.add('on'))}
 function shutLook(){if(!look.open||closing)return;closing=true;look.classList.remove('on');const f=from(),z=()=>{look.close();closing=false};if(!f)return z();const a=big.animate([end(),f],{...ease,duration:still?1:620,fill:'forwards'});a.finished.then(()=>{z();a.cancel()})}
 function turn(d){
@@ -193,13 +196,29 @@ let sx=null; look.addEventListener('pointerdown',e=>{sx=e.target.closest('a,butt
 const tabs=$$('.tabs button'), pick=(b,f)=>{tabs.forEach(t=>{const o=t===b;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!o});if(f)b.focus();if(A){layout();wake()}};
 tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')pick(tabs[1-i],true)}}); pick(tabs[0]);
 
+$$('[data-tab]').forEach(a=>a.addEventListener('click',()=>pick(tabs[+a.dataset.tab])));
+
+/* 석고상: 스크롤하면 다가감 (img/bust 폴더의 사진 45장) */
+const shots=[], SN=45, bx=bust.getContext('2d'); let shot=-1, called=false;
+function call(){if(called)return;called=true;for(let i=0;i<SN;i++){const m=new Image;m.onload=()=>{shots[i]=m;shot=-1;near(scrollY)};m.src='img/bust/'+String(i).padStart(2,'0')+'.webp'}}
+function near(y){
+  if(!Y.folk)return; const [a,h]=Y.folk; if(y+H*2.5>a&&y<a+h)call(); if(y+H<a||y>a+h)return;
+  const p=clamp((y-a+H*.35)/Math.max(1,h-H*.5)), f=still?22:Math.round(p*(SN-1)); folk.style.setProperty('--lamp',still?1:ss(-.55,-.08,(y-a)/H).toFixed(3));
+  if(f===shot)return; let m=null; for(let d=0;d<SN&&!m;d++)m=shots[f-d]||shots[f+d]; if(m){bx.drawImage(m,0,0,720,967);if(m===shots[f])shot=f}
+}
+addEventListener('scroll',()=>near(scrollY),{passive:true});
+
+/* 언어를 바꾸면 자리를 다시 계산하고, 보던 곳을 지킴 */
+addEventListener('tongue',()=>requestAnimationFrame(()=>{layout();need=true;wake();near(scrollY)}));
+
 /* 8. 주소 복사 */
+const ADDR='대구 중구 공평로 43 1층';
 $('#copy').onclick=async e=>{
-  const b=e.currentTarget, s=$('#addr').textContent.trim(); let ok=false;
+  const b=e.currentTarget, s=ADDR; let ok=false;
   try{await navigator.clipboard.writeText(s);ok=true}catch{
     const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove();b.focus()}
   if(!ok) getSelection().selectAllChildren($('#addr'));
-  b.textContent=ok?'복사했습니다':'주소를 길게 눌러 복사해 주세요'; setTimeout(()=>b.textContent='주소 복사',2400);
+  b.textContent=T(ok?'복사했습니다':'주소를 길게 눌러 복사해 주세요'); setTimeout(()=>b.textContent=T('주소 복사'),2400);
 };
 new IntersectionObserver((v,o)=>v.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');o.disconnect()}}),{threshold:.3}).observe($('.plan'));
 
@@ -219,12 +238,12 @@ async function second(){
   const [p,m]=await Promise.all(['room.webp','room-m.webp'].map(f=>img('img/'+f)));
   b.mask=b.tex(m,{rgb:true}); b.photo=b.tex(p,{mip:true}); need=true; wake();
 }
-const flat=()=>{A=B=null;root.classList.remove('gl');root.classList.add('flat','past','dk');ui(scrollY)};
+const flat=()=>{caps[1].id='style';A=B=null;root.classList.remove('gl');root.classList.add('flat','past','dk');layout();ui(scrollY);near(scrollY)};
 for(const [c,f] of [['#wall',start],['#room',second]]){const e=$(c);e.addEventListener('webglcontextlost',v=>{v.preventDefault();c==='#wall'?A=null:B=null});e.addEventListener('webglcontextrestored',()=>f().catch(flat))}
 layout();
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 const here=location.hash.slice(1);
-start().then(()=>{if(spot[here])go(here);return second()}).catch(e=>{console.warn(e.message);flat()});
+start().then(()=>{if(spot[here]){let mine=true;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>mine=false,{once:true,passive:true});const again=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>mine&&go(here)));go(here);document.fonts.ready.then(again);document.readyState==='complete'?again():addEventListener('load',()=>setTimeout(again,60))}near(scrollY);return second()}).catch(e=>{console.warn(e.message);flat()});
 let rw=0,rh=0,rt; const re=()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=root.clientWidth,h=pin.clientHeight;if(w!==rw||h!==rh){const f=M.walk&&scrollY<Y.home+M.walk?(scrollY-Y.home)/M.walk:-1;rw=w;rh=h;layout();if(f>0)scrollTo({top:Y.home+f*M.walk,behavior:'instant'});wake()}},120)};
 rw=W;rh=H; addEventListener('resize',re); document.fonts&&document.fonts.ready.then(()=>{if(A){layout();wake()}});
 addEventListener('load',()=>{if(A){layout();wake()}});
