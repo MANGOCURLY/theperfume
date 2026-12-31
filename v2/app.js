@@ -27,7 +27,7 @@ function layout(){
   M.cap=caps.map(c=>{const i=+c.dataset.at,lead=wide&&!i;return {i,x:lead?m:M.first+i*M.gap-M.aw/2,y:lead?M.bot-54:M.bot+15}});
   const at=e=>e.getBoundingClientRect().top+scrollY;
   Y={home:at(home),inside:at(inside),about:at($('#about')),room:at(room),notice:at(notice),end:at($('.arcade')),h:{}};
-  for(const n of ['about','notice','map']) Y.h[n]=at($('#'+n+' h2'))-Math.max(bar.offsetHeight+64,H*.15);   // 제목이 위쪽 줄에 가리지 않는 자리
+  for(const n of ['about','notice','price','map']) Y.h[n]=at($('#'+n+' h2'))-Math.max(bar.offsetHeight+64,H*.15);   // 제목이 위쪽 줄에 가리지 않는 자리
   M.wy=H+(Y.room-Y.inside); const p=H*1.35, n=Math.round(M.wy/p); M.py=p; M.par=(M.wy-n*p)/(M.wy-H);
   const d=devicePixelRatio||1, most=wide?5.2e6:3e6; M.q=Math.min(d,wide?2:2.6,Math.sqrt(most/(W*LH)));
   resize();
@@ -65,7 +65,7 @@ function drawWall(L){
   }
 }
 
-/* 4. 벽이 이어지다 문을 지나 매장으로. 스크롤이 곧 시간 (11시에서 21시) */
+/* 4. 벽이 이어지다 문을 지나 매장으로. 스크롤이 곧 시간 (영업시간 11시에서 20시) */
 let hour=11, flip=18, flipN=18;   // 위쪽 줄과 시각 눈금을 흰색으로 바꿀 시각
 function drawRoom(L,y){
   const s=y-Y.inside, r=y-Y.room, e=clamp(r/M.enter), tt=clamp((r-M.enter)/M.day/.96), cy=H+clamp(s,0,Y.room-Y.inside), cx=N*M.gap;
@@ -101,7 +101,8 @@ function ui(y){
   on('past',cam>(wide?M.signEnd*.55:M.signEnd*.5)||y>Y.inside-H*.5); on('in',inRoom); on('eve',eve); on('num',hour>flipN);
   const night=y+40>=Y.notice, dark=night||(inRoom&&hour>flip&&y<Y.notice);
   on('dt',dark); if(dark!==ui.d){ui.d=dark;$('meta[name=theme-color]').content=dark?'#000000':'#cbcac8'} on('db',y+H-30>=Y.notice||(inRoom&&eve)); on('dk',y>Y.about-H*.45&&y+H<Y.end+6); on('end',y+H*.5>Y.notice);
-  if(inRoom){room.style.setProperty('--t',(hour-11)/10); const n=Math.round(hour)-11; ticks.forEach((e,i)=>e.classList.toggle('on',i===n))}
+  if(inRoom){room.style.setProperty('--t',(hour-11)/10); const n=Math.round((hour-11)*.9);   // 화면 속 빛은 10칸, 눈금은 11시부터 20시까지 9칸
+    ticks.forEach((e,i)=>e.classList.toggle('on',i===n))}
   // 위쪽 줄: 글이 지나갈 때는 비켜 있다가 위로 올리면 나타남
   if(lastY>=0&&Math.abs(y-lastY)>2){dirY=y>lastY?1:-1}
   const text=(y>Y.about+H*.05&&r<-H*.2)||y>Y.notice-H+4;
@@ -148,7 +149,7 @@ addEventListener('pointerup',drop); addEventListener('pointercancel',drop);
 pin.addEventListener('wheel',e=>{glide++; if(A&&Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2){e.preventDefault();scrollBy({top:e.deltaX,behavior:'instant'})}},{passive:false});
 
 /* 7. 메뉴에서 자리로 이동 */
-const spot={home:()=>0,style:()=>Y.home+M.walk/N,designer:()=>Y.home+M.walk,about:()=>Y.h.about,interior:()=>Y.room+M.enter+M.day*.10,notice:()=>Y.h.notice,map:()=>Y.h.map};
+const spot={home:()=>0,style:()=>Y.home+M.walk/N,designer:()=>Y.home+M.walk,about:()=>Y.h.about,interior:()=>Y.room+M.enter+M.day*.10,notice:()=>Y.h.notice,price:()=>Y.h.price,map:()=>Y.h.map};
 const main=$('#main'), menu=$('#menu');
 function go(id,soft){
   const f=spot[id]; if(!f)return; const to=Math.round(f());

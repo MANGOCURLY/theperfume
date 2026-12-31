@@ -26,7 +26,7 @@ h2{font-size:var(--title);line-height:1.2}
 #bar::before{content:"";position:absolute;inset:0 0 -44px;--c:var(--wall);background:linear-gradient(var(--c) 52%,color-mix(in srgb,var(--c) 0%,transparent));opacity:0;transition:opacity .4s;z-index:-1;pointer-events:none}
 #bar.solid::before{opacity:.97} .dt #bar{color:#fff} .dt #bar::before{--c:#000} #bar.up{transform:translateY(calc(-100% - 46px))} #bar:focus-within{transform:none}
 .brand{font-size:clamp(15px,4.9vw,19px);line-height:44px;margin-right:auto;white-space:nowrap;transition:opacity .5s} .js .brand{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s} .js.past .brand{opacity:1;visibility:visible}
-#bar nav{display:none;gap:34px;font:400 16px Tenor,P,PF,serif;margin-right:18px} #bar nav a{line-height:44px;position:relative}
+#bar nav{display:none;white-space:nowrap;gap:clamp(14px,2.1vw,34px);font:400 16px Tenor,P,PF,serif;margin-right:18px} #bar nav a{line-height:44px;position:relative}
 #bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 @media(hover:hover){#bar nav a:hover::after{transform:none;transform-origin:left}}
 .arch{display:grid;place-items:center;height:40px;padding:2px clamp(14px,5vw,20px) 0;border-radius:18px 18px 0 0;background:#000;color:#fff;font-size:15px;font-weight:500;line-height:1;transition:background-color .5s,color .5s,opacity .4s,visibility .4s}
@@ -55,7 +55,7 @@ h1,.rail{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(
 .clock p{font-size:15px;line-height:1.5;margin-top:3px}
 .clock ol{position:relative;--r:clamp(13px,3.3svh,25px);margin:20px 0 0;font:400 14px/var(--r) Tenor,P,serif}
 .clock li{height:var(--r);padding-left:34px;position:relative;opacity:.76;transition:opacity .5s} .clock li::before{content:"";position:absolute;left:0;top:50%;width:8px;border-top:1px solid currentColor} .clock li.on{opacity:1}
-.clock i{position:absolute;left:0;top:calc(var(--r)*(.5 + var(--t,0)*10));width:24px;height:2px;margin-top:-1px;background:currentColor}
+.clock i{position:absolute;left:0;top:calc(var(--r)*(.5 + var(--t,0)*9));width:24px;height:2px;margin-top:-1px;background:currentColor}
 
 /* 밤: Notice, Map, 맨 아래 */
 .night{background:#000;color:#fff}
@@ -103,6 +103,11 @@ html:has(dialog[open]){overflow:hidden}
 .moon i{position:absolute;left:-12%;top:8%;width:max(66vw,420px);height:min(60%,760px);transform-origin:0 0;transform:skewY(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13) 9% 44%,transparent 49% 51%,rgba(255,255,255,.13) 56% 88%,transparent);-webkit-mask:linear-gradient(transparent,#000 9% 45%,transparent 49% 51%,#000 55% 82%,transparent);mask:linear-gradient(transparent,#000 9% 45%,transparent 49% 51%,#000 55% 82%,transparent);animation:moon 50s ease-in-out infinite alternate}
 @keyframes moon{to{transform:translateX(34vw) skewY(17deg)}}
 
+/* 가격 */
+#price{padding:24svh var(--m) 0;position:relative} .won{display:grid;gap:44px;margin-top:40px} .won h3{font-weight:500;font-size:20px;margin-bottom:10px}
+.won dl>div{display:flex;justify-content:space-between;gap:16px;padding:14px 0} .won dt{font-weight:400} .won dd{color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fine{margin-top:28px;max-width:40em;font-size:15px;color:var(--dim)}
+
 /* 아치를 누르면 사진이 앞으로 다가옴 */
 .rail button{display:block;width:100%}
 #look:focus{outline:none}
@@ -127,9 +132,10 @@ html:has(dialog[open]){overflow:hidden}
   body{font-size:18px} #bar{height:calc(76px + var(--top))} .brand{font-size:21px} #bar nav{display:flex} #open,#dock{display:none}
   .js:not(.past) .brand{visibility:hidden}
   .vinyl p,.clock p{font-size:16px} .vinyl .en{font-size:21px}
-  #about,#notice,#map{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  #about,#notice,#price,#map{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
   h2{grid-column:1/4} .say{grid-column:5/-1;margin:-.2em 0 .9em} .body{grid-column:7/-1}
   #notice dl{grid-column:5/-1;margin-top:0} #notice dl>div{grid-template-columns:3fr 6fr;padding:26px 0}
+  .won{grid-column:5/-1;margin-top:0;grid-template-columns:1fr 1fr;gap:56px 48px} .fine{grid-column:5/-1}
   #map{align-items:start} .where{grid-column:5/-1;margin:-.5em 0 0}
   .plan{grid-column:5/-1;margin:48px 0 64px} .sheet{margin:0} .here::after{width:22px;height:32px;right:-11px;border-radius:11px 11px 0 0} .here{padding-right:26px;font-size:17px} 
   .info{grid-column:5/-1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end} .arcade{margin:0} .arcade>*{height:120px;border-radius:64px 64px 0 0;padding-bottom:28px}
