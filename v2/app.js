@@ -134,7 +134,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!still) addEventListe
 
 // 아치 줄을 옆으로 밀어도 걸어감
 const seek=c=>{let a=0,b=1;for(let i=0;i<26;i++){const m=(a+b)/2;walk(m)<c?a=m:b=m}return Math.round(Y.home+a*M.walk)};
-let drag=null,glide=0;
+let drag=null,glide=0,dragged=-1e4;
 const slide=to=>{const a=scrollY,t=performance.now(),d=still?1:480,id=++glide,f=n=>{if(id!==glide)return;const p=clamp((n-t)/d);scrollTo({top:a+(to-a)*(1-Math.pow(1-p,3)),behavior:'instant'});if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 pin.addEventListener('pointerdown',e=>{glide++; if(!A||e.button||e.target.closest('a'))return; drag={x:e.clientX,c:walk(clamp((scrollY-Y.home)/M.walk)),v:0,lx:e.clientX,lt:e.timeStamp}});
 addEventListener('pointermove',e=>{
@@ -142,7 +142,7 @@ addEventListener('pointermove',e=>{
   const dt=Math.max(1,e.timeStamp-drag.lt); drag.v=drag.v*.6+(e.clientX-drag.lx)/dt*.4; drag.lx=e.clientX; drag.lt=e.timeStamp;
   scrollTo({top:seek(clamp(drag.c-dx,0,N*M.gap)),behavior:'instant'});
 },{passive:true});
-const drop=e=>{if(!drag)return; const d=drag; drag=null; pin.classList.remove('drag'); if(!d.on||e.type==='pointercancel')return;
+const drop=e=>{if(!drag)return; const d=drag; drag=null; pin.classList.remove('drag'); if(d.on)dragged=performance.now(); if(!d.on||e.type==='pointercancel')return;
   const i=clamp(Math.round((cam-d.v*190)/M.gap),0,N); slide(Math.round(Y.home+M.walk*i/N))};
 addEventListener('pointerup',drop); addEventListener('pointercancel',drop);
 pin.addEventListener('wheel',e=>{glide++; if(A&&Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2){e.preventDefault();scrollBy({top:e.deltaX,behavior:'instant'})}},{passive:false});
@@ -163,7 +163,30 @@ document.addEventListener('click',e=>{
   if(root.classList.contains('flat')){menu.close();return}
   e.preventDefault(); const m=menu.open; go(id,!m); if(m)menu.close(); if(a.classList.contains('skip')){const h=$('#about h2');h.tabIndex=-1;h.focus({preventScroll:true})}
 });
-$('#open').onclick=()=>menu.showModal(); $('.x').onclick=()=>menu.close();
+$('#open').onclick=()=>menu.showModal(); $('.x',menu).onclick=()=>menu.close();
+
+/* 아치를 누르면 그 사진이 앞으로 다가오고, 닫으면 제자리로 */
+const look=$('#look'), big=$('img',look); let li=0, closing=false;
+const from=()=>{   // 아치 자리에서 큰 사진 자리까지의 차이
+  if(!A)return null; const b=big.getBoundingClientRect(), x=M.first+(li+1)*M.gap-M.aw/2-cam, k=M.aw/b.width, cut=Math.max(0,b.height-(M.bot-M.top)/k), r=M.R/k;
+  return {transform:`translate(${x-b.left}px,${M.top-b.top}px) scale(${k})`,clipPath:`inset(0 0 ${cut}px round ${r}px ${r}px 0 0)`}};
+const end=()=>{const r=getComputedStyle(big).borderTopLeftRadius;return {transform:'none',clipPath:`inset(0 0 0px round ${r} ${r} 0 0)`}};
+const ease={duration:still?1:780,easing:'cubic-bezier(.5,.05,.12,1)'};
+const face=()=>{big.src=photos[li].getAttribute('src');$('#lookname').textContent=photos[li].alt.replace(/ 뒷모습$/,'')};
+function openLook(i){if(look.open)return;li=i;closing=false;face();look.showModal();look.focus();const f=from();if(f)big.animate([f,end()],ease);requestAnimationFrame(()=>look.classList.add('on'))}
+function shutLook(){if(!look.open||closing)return;closing=true;look.classList.remove('on');const f=from(),z=()=>{look.close();closing=false};if(!f)return z();const a=big.animate([end(),f],{...ease,duration:still?1:620,fill:'forwards'});a.finished.then(()=>{z();a.cancel()})}
+function turn(d){
+  if(closing)return; li=(li+d+photos.length)%photos.length; face(); if(!still)big.animate([{opacity:0},{opacity:1}],{duration:420});
+  if(A){scrollTo({top:Math.round(Y.home+M.walk*(li+1)/N),behavior:'instant'});cam=(li+1)*M.gap;need=true;wake()}   // 닫을 때 그 아치 앞으로
+}
+photos.forEach((p,i)=>{const b=p.parentNode; b.onclick=()=>openLook(i); b.onfocus=()=>{if(A&&b.matches(':focus-visible')){scrollTo({top:Math.round(Y.home+M.walk*(i+1)/N),behavior:'instant'});wake()}}});
+pin.addEventListener('click',e=>{   // 벽은 그림이라 누른 자리로 어느 아치인지 찾음
+  if(!A||e.target.closest('a,button')||performance.now()-dragged<250)return; const i=Math.round((e.clientX+cam-M.first)/M.gap);
+  if(i>0&&i<N&&Math.abs(e.clientX+cam-M.first-i*M.gap)<M.aw/2&&e.clientY>M.top&&e.clientY<M.bot)openLook(i-1)});
+look.addEventListener('cancel',e=>{e.preventDefault();shutLook()}); $('.x',look).onclick=shutLook;
+$$('[data-go]',look).forEach(b=>b.onclick=()=>turn(+b.dataset.go));
+look.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
+let sx=null; look.addEventListener('pointerdown',e=>{sx=e.target.closest('a,button')?null:e.clientX}); look.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>45)turn(e.clientX<sx?1:-1);sx=null});
 
 /* 8. 주소 복사 */
 $('#copy').onclick=async e=>{

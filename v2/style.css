@@ -97,6 +97,27 @@ dialog li a{display:inline-block;font:400 clamp(30px,8.6vw,44px)/1.5 Tenor,P,ser
 .to{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:0 24px} .to a{line-height:44px}
 html:has(dialog[open]){overflow:hidden}
 
+/* 문 닫은 뒤 창으로 들어오는 빛 */
+#notice{position:relative} #notice>:not(.moon){position:relative}
+.moon{position:absolute;inset:0 0 -70svh;overflow:hidden;pointer-events:none}
+.moon i{position:absolute;left:-12%;top:8%;width:max(66vw,420px);height:min(60%,760px);transform-origin:0 0;transform:skewY(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13) 9% 44%,transparent 49% 51%,rgba(255,255,255,.13) 56% 88%,transparent);-webkit-mask:linear-gradient(transparent,#000 9% 45%,transparent 49% 51%,#000 55% 82%,transparent);mask:linear-gradient(transparent,#000 9% 45%,transparent 49% 51%,#000 55% 82%,transparent);animation:moon 50s ease-in-out infinite alternate}
+@keyframes moon{to{transform:translateX(34vw) skewY(17deg)}}
+
+/* 아치를 누르면 사진이 앞으로 다가옴 */
+.rail button{display:block;width:100%}
+#look:focus{outline:none}
+#look{touch-action:pan-y;padding:0;background:none;overflow:hidden;clip-path:none;transition:none;color:#000} #look[open]{display:block}
+#look::before{content:"";position:absolute;inset:0;background:var(--wall);opacity:0;transition:opacity .55s} #look.on::before{opacity:1}
+#look img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform-origin:0 0}
+.say2{position:absolute;left:0;right:0;bottom:0;padding:90px var(--m) calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.72) 60%);color:#fff;opacity:0;transition:opacity .4s} .on .say2{opacity:1;transition-delay:.35s}
+#lookname{font-weight:300;font-size:clamp(24px,3.4vw,50px);line-height:1.35;letter-spacing:-.025em} .say2 div{display:flex;align-items:center;gap:26px;margin-top:12px} .say2 button{line-height:44px;min-width:44px;text-align:left}
+.say2 a{margin-left:auto;display:grid;place-items:center;height:48px;padding:4px 26px 0;border-radius:22px 22px 0 0;background:#fff;color:#000;font-weight:500;line-height:1}
+#look .x{top:calc(12px + var(--top));right:var(--m);margin:0;border-radius:50%;background:#fff;opacity:0;transition:opacity .4s} #look.on .x{opacity:1} #look .x i{width:20px;height:20px}
+@media(min-aspect-ratio:1/1){
+  #look img{left:auto;right:12vw;top:8svh;width:calc(92svh*.64);max-width:46vw;height:92svh;border-radius:16vw 16vw 0 0}
+  .say2{right:auto;width:34vw;padding-bottom:9svh;background:none;color:#000} .say2 a{background:#000;color:#fff}
+}
+
 @media(min-width:700px){
   dl>div{grid-template-columns:8em 1fr}
   .big span{display:inline} .big{font-size:calc(100cqw/10.02);white-space:nowrap}
