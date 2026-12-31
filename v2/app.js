@@ -203,7 +203,7 @@ const shots=[], SN=45, bx=bust.getContext('2d'); let shot=-1, called=false;
 function call(){if(called)return;called=true;for(let i=0;i<SN;i++){const m=new Image;m.onload=()=>{shots[i]=m;shot=-1;near(scrollY)};m.src='img/bust/'+String(i).padStart(2,'0')+'.webp'}}
 function near(y){
   if(!Y.folk)return; const [a,h]=Y.folk; if(y+H*2.5>a&&y<a+h)call(); if(y+H<a||y>a+h)return;
-  const p=clamp((y-a+H*.35)/Math.max(1,h-H*.5)), f=still?22:Math.round(p*(SN-1)); folk.style.setProperty('--lamp',still?1:ss(-.55,-.08,(y-a)/H).toFixed(3));
+  const p=clamp((y-a+H*.35)/Math.max(1,h-H*.5)), f=still?22:Math.round(p*(SN-1)); folk.style.setProperty('--lamp',still?1:ss(-.55,-.08,(y-a)/H).toFixed(3)); const t=(y-a)/H; folk.style.setProperty('--hush',(ss(.06,.24,t)*(1-ss(.66,.9,t))).toFixed(3));
   if(f===shot)return; let m=null; for(let d=0;d<SN&&!m;d++)m=shots[f-d]||shots[f+d]; if(m){bx.drawImage(m,0,0,720,967);if(m===shots[f])shot=f}
 }
 addEventListener('scroll',()=>near(scrollY),{passive:true});

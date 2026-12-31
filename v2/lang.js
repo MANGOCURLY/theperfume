@@ -34,7 +34,7 @@ const WORDS=[
 ['헤어에 향기를','We bring fragrance','為您的秀髮','髪に、香りを','Nous apportons'],
 ['담아 드리겠습니다!','to your hair.','添上一縷香氣。','お届けします。','un parfum à vos cheveux.'],
 ['더 퍼퓸 아베뉴 동성로점은 헤어 트렌드를 이끌어가는 크리에이티브 디자인 체계 기반의 헤어 살롱입니다.','The Perfume Avenue in Dongseongno is a hair salon built on creative design that leads hair trends.','The Perfume Avenue 東城路店是一間以創意設計為基礎、引領髮型潮流的髮廊。','The Perfume Avenue 東城路店は、ヘアトレンドをリードするクリエイティブなデザインを基盤としたヘアサロンです。','The Perfume Avenue, à Dongseongno, est un salon de coiffure fondé sur une création qui devance les tendances.'],
-['헤어스타일과 서비스에 관한 전문적인 연구를 통해 고객님의 일상 속에 향기를 담아드리는 헤어 살롱이 되는 것이 목표입니다.','Through careful study of hairstyling and service, we aim to be a salon that brings fragrance into your everyday life.','我們專注研究髮型與服務，希望成為為您的日常增添香氣的髮廊。','ヘアスタイルとサービスを専門的に研究し、お客様の毎日に香りを添えるサロンを目指しています。','Par une étude approfondie de la coiffure et du service, nous voulons être un salon qui parfume votre quotidien.'],
+['헤어스타일과 서비스에 관한 전문적인 연구를 통해 고객님의 일상 속에 향기를 담아드리는 헤어 살롱이 되는 것이 목표입니다.','Through careful study of hairstyling and service, we aim to be a salon that brings fragrance into your everyday life.','我們專注研究髮型與服務，希望成為能為您的日常增添香氣的髮廊。','ヘアスタイルとサービスを専門的に研究し、お客様の毎日に香りを添えるサロンを目指しています。','Par une étude approfondie de la coiffure et du service, nous voulons être un salon qui parfume votre quotidien.'],
 ['Interior, 매장 사진','Interior, photo of the salon','Interior，店內照片','Interior、店内写真','Interior, photo du salon'],
 ['영업시간 11:00 ~ 20:00','Open 11:00 to 20:00','營業時間 11:00 ~ 20:00','営業時間 11:00 ~ 20:00','Ouvert de 11h à 20h'],
 /* 디자이너 */
